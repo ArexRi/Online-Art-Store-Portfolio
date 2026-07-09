@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>My Print Shop</title>
+        <link rel="stylesheet" href="/static/style.css">
+    </head>
+    <body>
+
+        <header class="site-header">
+            <div class="logo">Print Shop</div>
+            <nav class="nav-links">
+                <a href="/">Home</a>
+                <a href="/gallery">Gallery</a>
+                <a href="/about">About</a>
+            </nav>
+        </header>
+
+        <div class="shop-container">
+            <h1>Digital Art Print Shop</h1>
+
+            <form action="/gallery" method="get" class="search-form">
+                <input type="text" name="q" placeholder="Search for prints..." value="{{ search_query }}" autocomplete="off">
+                <button type="submit">Search</button>
+                {% if search_query %}
+                <a href="/gallery" class="clear-search">Clear Search</a>
+                {% endif %}
+            </form>
+
+            <div class="grid">
+                {% for artwork in gallery %}
+                <div class="card">
+                    <a href="/gallery/{{ artwork.id }}" class="card-image-link">
+                        <img src="/static/{{ artwork.image }}" alt="{{ artwork.title }}">
+                    </a>
+                    <h2>{{ artwork.title }}</h2>
+                    <p class="price">${{ artwork.price }}</p>
+                </div>
+                {% else %}
+                <p class="no-results">No prints found matching "{{ search_query }}"</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <footer class = "site-footer">
+            <div class = "footer-copyright">
+                &copy; 2026 Alex Li. All rights reserved.</p>
+            </div>
+
+            <div class = "footer-payment">
+                <span class="pay-badge">Visa</span>
+                <span class="pay-badge">MasterCard</span>
+                <span class="pay-badge">PayPal</span>
+            </div>
+
+            <div class = "footer-social">
+                <a href="https://www.instagram.com/arrex_rri/" target="_blank">Instagram</a>
+            </div>
+        </footer>
+    </body>
+</html>

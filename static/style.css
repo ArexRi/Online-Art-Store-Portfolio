@@ -1,0 +1,325 @@
+/* 1. Global Page Styles */
+body {
+    background-color: #f3f4f6;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    margin: 0;
+    padding-top: 90px; /* Gives the floating top header plenty of room */
+    
+    /* Removed the old flex centering from here so the header can stretch! */
+}
+
+/* 1.5 Main Content Layout Centering */
+.shop-container, .page-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 90px); /* Centers content vertically in the remaining space */
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0 auto;
+}
+
+/* 2. The Product Card Wrapper */
+.card {
+    background-color: #ffffff;
+    padding: 24px;
+    border-radius: 16px; /* Smooth rounded corners */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05); /* Soft premium shadow */
+    max-width: 400px;
+    text-align: center;
+}
+
+/* 3. The Artwork Image Styling */
+.card img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px; /* Slightly round the art corners too */
+    margin-bottom: 16px;
+}
+
+/* Container link for the image */
+.card-image-link {
+    display: block;
+    width: 100%;
+    border-radius: 8px; /* Matches your card styling softening */
+    overflow: hidden;   /* MAGIC LINE: Crops the image so it doesn't bleed outside the card when it zooms */
+    margin-bottom: 15px;
+}
+
+/* Base Image State */
+.card-image-link img {
+    width: 100%;
+    height: auto;
+    display: block;
+    /* Smoothly animates the transformation over 0.3 seconds */
+    transition: transform 0.3s ease-in-out; 
+}
+
+/* Hover State: Target the image when the link container is hovered */
+.card-image-link:hover img {
+    /* Enlarges the image smoothly by 5% */
+    transform: scale(1.05); 
+}
+
+/* 4. Typography styling */
+.card h1 {
+    font-size: 1.5rem;
+    color: #1f2937;
+    margin: 12px 0 4px 0;
+}
+
+.card .price {
+    font-size: 1.2rem;
+    color: #4b5563;
+    font-weight: 600;
+}
+
+/* 5. Shop Home Container & Layout Grid */
+.shop-container {
+    max-width: 1200px; /* Limits the entire store width for wide screens */
+    width: 100%;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.grid {
+    display: grid;
+    /* This rule creates exactly 3 columns, splitting the space perfectly evenly */
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 30px; /* Puts a clean 30px buffer between all rows and columns */
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Make sure your cards play nice with the new columns */
+.card {
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%; /* Ensures the card completely fills its designated grid slot */
+    box-sizing: border-box;
+}
+
+/* 6. Cart Button Styling */
+.cart-btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 20px;
+    background-color: #2563eb; /* Royal blue */
+    color: white;
+    text-decoration: none; /* Removes the underline */
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+/* Make the button react when hovered over */
+.cart-btn:hover {
+    background-color: #1d4ed8; /* Darker blue on hover */
+}
+
+/* ========================================== */
+/* 7. NAVIGATION HEADER STYLES                */
+/* ========================================== */
+
+.site-header {
+    width: 100%;
+    background-color: #ffffff; /* Crisp white background */
+    display: flex;
+    justify-content: space-between; /* Pushes logo to left, links to right */
+    align-items: center;
+    padding: 16px 40px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); /* Subtle shadow under the header */
+    position: fixed; /* Keeps header pinned to the top as you scroll */
+    top: 0;
+    left: 0;
+    z-index: 1000; /* Ensures it stays on top of cards */
+    box-sizing: border-box;
+}
+
+/* Brand/Logo Text */
+.site-header .logo {
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: #1f2937; /* Dark charcoal */
+}
+
+/* Navigation Links Container */
+.nav-links a {
+    text-decoration: none; /* Removes default underline */
+    color: #4b5563; /* Slate gray */
+    font-weight: 500;
+    margin-left: 24px; /* Spaces links evenly */
+    transition: color 0.2s ease; /* Smooth color fade on hover */
+}
+
+/* Link Hover State */
+.nav-links a:hover {
+    color: #2563eb; /* Matches your premium button blue on hover */
+}
+
+/* ========================================== */
+/* 8. FOOTER STYLES                           */
+/* ========================================== */
+
+.site-footer {
+    width: 100%;
+    background-color: #ffffff; /* Crisp white background to match header */
+    border-top: 1px solid #e5e7eb; /* Soft light gray dividing line */
+    display: flex;
+    justify-content: space-between; /* Spaces copyright, payments, and socials evenly */
+    align-items: center;
+    padding: 24px 40px;
+    margin-top: 40px; /* Puts breathing room between content and footer */
+    box-sizing: border-box;
+    font-size: 0.9rem;
+    color: #4b5563;
+}
+
+/* Payment badges container */
+.footer-payments {
+    display: flex;
+    gap: 10px;
+}
+
+/* Individual modern gray payment pills */
+.pay-badge {
+    background-color: #f3f4f6;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #374151;
+}
+
+/* Social media links */
+.footer-socials a {
+    text-decoration: none;
+    color: #2563eb;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.footer-socials a:hover {
+    color: #1d4ed8;
+    text-decoration: underline;
+}
+
+/* ========================================== */
+/* 9. RESPONSIVE DESIGN BREAKPOINTS          */
+/* ========================================== */
+
+/* For smaller laptop screens or tablets */
+@media (max-width: 900px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr); /* Drops down to rows of 2 */
+    }
+}
+
+/* For mobile devices */
+@media (max-width: 600px) {
+    .grid {
+        grid-template-columns: 1fr; /* Stacks cards into a single, clean vertical column */
+    }
+}
+
+/* ========================================== */
+/* 10. DEDICATED HOMEPAGE ROW STYLES          */
+/* ========================================== */
+
+.home-container {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.home-section {
+    width: 100%;
+    padding: 30px 0; /* Puts a clean, controlled 30px spacing above and below each row */
+    text-align: center;
+}
+
+.home-section h2 {
+    font-size: 2rem;
+    color: #1f2937;
+    margin-bottom: 25px; /* Spaces the section title tightly above its 3-card grid */
+    font-weight: 700;
+}
+
+/* ========================================== */
+/* 11. SEARCH BAR STYLES                      */
+/* ========================================== */
+
+.search-form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 40px; /* Puts clean breathing room above your card grid */
+    width: 100%;
+    max-width: 600px; /* Keeps the search bar elegantly sized on desktop */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.search-form input[type="text"] {
+    flex: 1;
+    padding: 12px 20px;
+    font-size: 1rem;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: #1f2937;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Highlight the input field border when clicked */
+.search-form input[type="text"]:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.search-form button {
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: 600;
+    background-color: #1f2937; /* Dark sleek charcoal button */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.search-form button:hover {
+    background-color: #374151;
+}
+
+/* Clear Search Link Button */
+.clear-btn {
+    text-decoration: none;
+    color: #4b5563;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 8px 12px;
+}
+
+.clear-btn:hover {
+    color: #ef4444; /* Turns subtle red on hover */
+}
+
+/* Empty State Style */
+.no-results {
+    grid-column: 1 / -1; /* Forces message to stretch beautifully across the grid rows */
+    font-size: 1.2rem;
+    color: #6b7280;
+    padding: 40px 0;
+}
