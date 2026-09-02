@@ -13,7 +13,9 @@
             <nav class="nav-links">
                 <a href="/">Home</a>
                 <a href="/gallery">Gallery</a>
-                <a href="/about">About</a>
+                <a href="/cart" class="cart-link">
+                🛒 Cart <span id="cart-count" class="badge">0</span>
+                </a>
             </nav>
         </header>
 
@@ -24,10 +26,12 @@
                     {% for artwork in newestprints %}
                     <div class="card">
                         <a href="/gallery/{{artwork.id}}" class="card-image-link">
-                            <img src="/static/{{ artwork.image }}" alt="{{ artwork.title }}">
+                            <img src="{{ artwork.image }}" alt="{{ artwork.title }}">
                         </a>
-                        <h2>{{ artwork.title }}</h2>
-                        <p class="price">${{ artwork.price }}</p>
+                        <div class="card-info">
+                            <h2>{{ artwork.title }}</h2>
+                            <p class="price">From $9.99 to $13.99</p>
+                        </div>
                     </div>
                     {% endfor %}
                 </div>
@@ -39,14 +43,17 @@
                     {% for artwork in hottestprints %}
                     <div class="card">
                         <a href="/gallery/{{ artwork.id }}" class="card-image-link">
-                            <img src="/static/{{ artwork.image }}" alt="{{ artwork.title }}">
+                            <img src="{{ artwork.image }}" alt="{{ artwork.title }}">
                         </a>
-                        <h2>{{ artwork.title }}</h2>
-                        <p class="price">${{ artwork.price }}</p>
+                        <div class="card-info">
+                            <h2>{{ artwork.title }}</h2>
+                            <p class="price">From $9.99 to $13.99</p>
+                        </div>
                     </div>
                     {% endfor %}
                 </div>
             </section>
+            <script src="/static/app.js?v=1"></script>
         </div>
 
         <footer class = "site-footer">

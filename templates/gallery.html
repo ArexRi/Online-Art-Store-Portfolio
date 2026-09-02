@@ -12,13 +12,14 @@
             <nav class="nav-links">
                 <a href="/">Home</a>
                 <a href="/gallery">Gallery</a>
-                <a href="/about">About</a>
+                <a href="/cart" class="cart-link">
+                🛒 Cart <span id="cart-count" class="badge">0</span>
+                </a>
             </nav>
         </header>
 
         <div class="shop-container">
             <h1>Digital Art Print Shop</h1>
-
             <form action="/gallery" method="get" class="search-form">
                 <input type="text" name="q" placeholder="Search for prints..." value="{{ search_query }}" autocomplete="off">
                 <button type="submit">Search</button>
@@ -31,15 +32,18 @@
                 {% for artwork in gallery %}
                 <div class="card">
                     <a href="/gallery/{{ artwork.id }}" class="card-image-link">
-                        <img src="/static/{{ artwork.image }}" alt="{{ artwork.title }}">
+                        <img src="{{ artwork.image }}" alt="{{ artwork.title }}">
                     </a>
-                    <h2>{{ artwork.title }}</h2>
-                    <p class="price">${{ artwork.price }}</p>
+                    <div class="card-info">
+                        <h2>{{ artwork.title }}</h2>
+                        <p class="price">From $9.99 to $13.99</p>
+                    </div>
                 </div>
                 {% else %}
                 <p class="no-results">No prints found matching "{{ search_query }}"</p>
                 {% endfor %}
             </div>
+            <script src="/static/app.js?v=1"></script>
         </div>
 
         <footer class = "site-footer">

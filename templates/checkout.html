@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Art Gallery Checkout</title>
+    <style>
+        body { font-family: sans-serif; max-width: 400px; margin: 100px auto; text-align: center; }
+        button { background-color: #635bff; color: white; border: none; padding: 12px 24px; font-size: 16px; border-radius: 4px; cursor: pointer; width: 100%; }
+        button:hover { background-color: #4b45c6; }
+    </style>
+</head>
+<body>
+
+    <h2>Original Art Print</h2>
+    <p>Price: $25.00</p>
+    
+    <button id="checkout-button">Proceed to Checkout</button>
+
+    <script>
+        const checkoutButton = document.getElementById('checkout-button');
+
+        checkoutButton.addEventListener('click', () => {
+            fetch('/create-checkout-session', {
+                method: 'POST',
+            })
+            .then(response => response.json())
+            .then(session => {
+                if (session.url) {
+                    // Redirect directly to Stripe's secure checkout page
+                    window.location.href = session.url;
+                } else {
+                    alert('Error creating Stripe session.');
+                }
+            })
+            .catch(error => console.error('Error:', error));
+        });
+    </script>
+</body>
+</html>

@@ -13,19 +13,33 @@
             <nav class="nav-links">
                 <a href="/">Home</a>
                 <a href="/gallery">Gallery</a>
-                <a href="/about">About</a>
+                <a href="/cart" class="cart-link">
+                🛒 Cart <span id="cart-count" class="badge">0</span>
+                </a>
             </nav>
         </header>
 
         <main class="page-content">
-            <h1>Gallery</h1>
-            <div class="card">
-                <img src="/static/{{ artwork.image }}" alt="{{artwork.description}}">
-                <h1>{{ artwork.title }}</h1>
-                <p>{{ artwork.description }}</p>
-                <p class="price">Price: ${{ artwork.price }}</p>
-                <button class="cart-btn">Add to Cart</button>
+            <div class="product-showcase">
+                <div class="product-image-container">
+                    <img src="{{ artwork.image }}" alt="{{artwork.description}}">
+                </div>
+
+                <div class="product-details">
+                    <h1>{{ artwork.title }}</h1>
+                    <p>{{ artwork.description }}</p>
+                    <div class="dropdown">
+                        <button class="dropbtn">Choose a Size</button>
+                        <div class="dropdown-content">
+                            {% for item in variants %}
+                            <a href="/gallery/{{ artwork.id }}/{{ item.variant_id }}">{{ item.size }} - ${{ item.price }}</a>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                <script src="/static/app.js?v=1"></script>
             </div>
+
             <div class="home-container">
                 <section class="home-section">
                     <h1>Hottest Prints</h1>
@@ -35,8 +49,10 @@
                             <a href="/gallery/{{ artwork.id }}" class="card-image-link">
                                 <img src="/static/{{ artwork.image }}" alt="{{ artwork.title }}">
                             </a>
-                            <h2>{{ artwork.title }}</h2>
-                            <p class="price">${{ artwork.price }}</p>
+                            <div class="card-info">
+                                <h2>{{ artwork.title }}</h2>
+                                <p class="price">From $9.99 to $13.99</p>
+                            </div>
                         </div>
                         {% endfor %}
                     </div>

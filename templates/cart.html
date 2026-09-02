@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>My Print Shop</title>
+        <link rel="stylesheet" href="/static/style.css">
+    </head>
+
+    <body>
+        <header class="site-header">
+            <div class="logo">Print Shop</div>
+            <nav class="nav-links">
+                <a href="/">Home</a>
+                <a href="/gallery">Gallery</a>
+                <a href="/cart" class="cart-link">
+                🛒 Cart <span id="cart-count" class="badge">0</span>
+                </a>
+            </nav>
+        </header>
+
+        <main class="page-content">
+            <div class="cart-container">
+                <h2 class="cart-title">Your Shopping Cart</h2>
+
+                <!-- 2-Column Cart Layout -->
+                <div class="cart-layout">
+                    
+                    <!-- Left: Cart Items Container -->
+                    <div class="cart-items-wrapper">
+                        <div id="cart-items"></div>
+                    </div>
+
+                    <!-- Right: Summary & Checkout Panel -->
+                    <div class="cart-checkout-box">
+                        <h3>Order Summary</h3>
+                        
+                        <div class="cart-summary">
+                            <p>Subtotal: <span id="cart-subtotal">$0.00</span></p>
+                            <p>Shipping: <span id="cart-shipping">$0.00</span></p>
+                            <h3>Total: <span id="cart-total">$0.00</span></h3>
+                        </div>
+                        
+                        <button id="checkout-btn" class="checkout-btn" onclick="proceedToCheckout()">Checkout</button>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+        
+        <footer class="site-footer">
+            <div class="footer-copyright">
+                &copy; 2026 Alex Li. All rights reserved.
+            </div>
+
+            <div class="footer-payment">
+                <span class="pay-badge">Visa</span>
+                <span class="pay-badge">MasterCard</span>
+                <span class="pay-badge">PayPal</span>
+            </div>
+
+            <div class="footer-social">
+                <a href="https://www.instagram.com/arrex_rri/" target="_blank">Instagram</a>
+            </div>
+        </footer>
+
+        <script src="/static/app.js"></script>
+    </body>
+</html>
