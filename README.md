@@ -10,6 +10,7 @@ The purpose of this project was to create a full-stack e-commerce website to sel
 * **Relational Database Design:** Multiple table layout allows for many-to-many relationships for efficient artwork tagging and organization
 ## Setting up and Installation
 * **Clone This Repository**
+  https://github.com/ArexRi/Online-Art-Store-Portfolio.git
 * **Creating a local PostgreSQL Database:** Run contents of SQL Schema in pgadmin or use the blue print:
     psql -d artstore -f schema.sql
 * **Activate Virtual Environment and Run Dependencies:**
